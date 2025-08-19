@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piedra, Papel, Tijera, Lagarto, Spock</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>Piedra, Papel, Tijera, Lagarto, Spock</h1>
+            <div class="score-board">
+                <div class="score">
+                    <span>Jugador: <span id="player-score">0</span></span>
+                    <span>Computadora: <span id="computer-score">0</span></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Cartas de selección en la parte superior -->
+        <div class="selection-cards">
+            <div class="card" data-choice="rock">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span class="emoji">🪨</span>
+                        <span class="name">Piedra</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card" data-choice="paper">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span class="emoji">📄</span>
+                        <span class="name">Papel</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card" data-choice="scissors">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span class="emoji">✂️</span>
+                        <span class="name">Tijera</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card" data-choice="lizard">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span class="emoji">🦎</span>
+                        <span class="name">Lagarto</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card" data-choice="spock">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span class="emoji">🖖</span>
+                        <span class="name">Spock</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área de batalla en el centro -->
+        <div class="battle-area">
+            <div class="battle-card player-card" id="player-choice">
+                <div class="card-inner">
+                    <div class="card-back">
+                        <span class="label">Tu elección</span>
+                        <span class="question">?</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vs-indicator">VS</div>
+            
+            <div class="battle-card computer-card" id="computer-choice">
+                <div class="card-inner">
+                    <div class="card-back">
+                        <span class="label">Computadora</span>
+                        <span class="question">?</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resultado del juego -->
+        <div class="result-area">
+            <div id="result-message" class="result-message"></div>
+            <button id="reset-game" class="reset-btn" style="display: none;">Nuevo Juego</button>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>

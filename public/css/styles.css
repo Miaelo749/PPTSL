@@ -1,0 +1,261 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Arial", sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.game-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  max-width: 900px;
+  width: 100%;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h1 {
+  color: #333;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.score-board {
+  background: #f8f9fa;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.score {
+  display: flex;
+  justify-content: space-around;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #495057;
+}
+
+.selection-cards {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 120px;
+  height: 160px;
+  perspective: 1000px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  border: 3px solid #e9ecef;
+}
+
+.card-front {
+  background: linear-gradient(145deg, #ffffff, #f8f9fa);
+}
+
+.card-back {
+  background: linear-gradient(145deg, #6c757d, #495057);
+  color: white;
+  transform: rotateY(180deg);
+}
+
+.emoji {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.name {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #495057;
+}
+
+.label {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+
+.question {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.battle-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 30px;
+  min-height: 200px;
+}
+
+.battle-card {
+  width: 150px;
+  height: 200px;
+  perspective: 1000px;
+}
+
+.vs-indicator {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #dc3545;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.result-area {
+  text-align: center;
+}
+
+.result-message {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-message.win {
+  color: #28a745;
+}
+
+.result-message.lose {
+  color: #dc3545;
+}
+
+.result-message.tie {
+  color: #ffc107;
+}
+
+.reset-btn {
+  background: linear-gradient(145deg, #007bff, #0056b3);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.reset-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.card.selected {
+  transform: translateY(-15px);
+  box-shadow: 0 15px 30px rgba(0, 123, 255, 0.3);
+}
+
+.card.selected .card-inner {
+  border: 3px solid #007bff;
+}
+
+.flip {
+  transform: rotateY(180deg);
+}
+
+.battle-card.show-choice .card-inner {
+  transform: rotateY(180deg);
+}
+
+.battle-card.show-choice .card-front {
+  transform: rotateY(180deg);
+}
+
+.battle-card.show-choice .card-back {
+  transform: rotateY(0deg);
+}
+
+@media (max-width: 768px) {
+  .game-container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .selection-cards {
+    gap: 10px;
+  }
+
+  .card {
+    width: 100px;
+    height: 130px;
+  }
+
+  .emoji {
+    font-size: 2.5rem;
+  }
+
+  .battle-area {
+    gap: 20px;
+  }
+
+  .battle-card {
+    width: 120px;
+    height: 160px;
+  }
+}
